@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useAccount } from 'wagmi'
+import { useRouter } from 'next/navigation'
 import { EndorseModal } from './endorse-modal'
 import { ViewEndorsementsModal } from './view-endorsements-modal'
 import { getUserProfile } from '@/actions/auth'
@@ -31,6 +32,7 @@ export function SeekerCard({
   ethosScore,
   ethosVouchers,
 }: SeekerCardProps) {
+  const router = useRouter()
   const { address, isConnected } = useAccount()
   const [showContact, setShowContact] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -81,9 +83,16 @@ export function SeekerCard({
     setEndorsementCount((prev) => prev + 1)
   }
 
+  const handleCardClick = () => {
+    router.push(`/profile/${profileId}`)
+  }
+
   return (
     <>
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-zinc-800 hover:border-zinc-700 transition-all hover:-translate-y-1">
+      <div
+        onClick={handleCardClick}
+        className="p-6 rounded-2xl bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-zinc-800 hover:border-zinc-700 transition-all hover:-translate-y-1 cursor-pointer"
+      >
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
@@ -104,7 +113,7 @@ export function SeekerCard({
           </div>
           
           <button
-            onClick={() => setShowViewEndorsements(true)}
+            onClick={(e) => { e.stopPropagation(); setShowViewEndorsements(true); }}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 transition-colors"
           >
             <svg className="w-4 h-4 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
@@ -116,10 +125,24 @@ export function SeekerCard({
 
         {/* Ethos Score */}
         {ethosScore && (
-          <div className="mt-2 p-2 rounded-lg bg-zinc-800/50 border border-zinc-700">
+          <div className="mt-2 p-2 rounded-lg bg-zinc-800/50 border border-zinc-700" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2">
               <span>🛡️</span>
-              <span className="text-sm text-zinc-400">Ethos Score:</span>
+              <div className="relative group">
+                <a
+                  href="https://www.ethos.network/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-zinc-400 hover:text-orange-400 transition-colors"
+                >
+                  Ethos
+                </a>
+                <span className="text-sm text-zinc-400"> Score:</span>
+                {/* Tooltip */}
+                <div className="absolute bottom-full left-0 mb-2 px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-zinc-300 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 shadow-lg">
+                  Ethos is a web3 reputation protocol that tracks on-chain credibility
+                </div>
+              </div>
               <span className="font-bold text-orange-400">{ethosScore}</span>
             </div>
             {ethosVouchers && ethosVouchers.length > 0 && (
@@ -155,18 +178,18 @@ export function SeekerCard({
         {/* Actions */}
         {!showContact ? (
           <div className="flex gap-3">
-            <button 
-              onClick={() => setShowContact(true)}
+            <button
+              onClick={(e) => { e.stopPropagation(); setShowContact(true); }}
               className="flex-1 py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium transition-colors"
             >
               Contact
             </button>
-            <button 
-              onClick={handleEndorseClick}
+            <button
+              onClick={(e) => { e.stopPropagation(); handleEndorseClick(); }}
               disabled={isOwnProfile}
               className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isOwnProfile 
-                  ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' 
+                isOwnProfile
+                  ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
                   : 'bg-orange-500/20 text-orange-400 hover:bg-orange-500/30'
               }`}
             >
@@ -174,7 +197,7 @@ export function SeekerCard({
             </button>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2">
               <div className="flex-1 px-3 py-2 rounded-lg bg-zinc-800 font-mono text-sm text-orange-400">
                 {telegramHandle || '@handle'}

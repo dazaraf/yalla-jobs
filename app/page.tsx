@@ -107,6 +107,41 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Value Props Section */}
+      <section className="py-16 border-b border-zinc-800/50">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+              <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center mb-4">
+                <span className="text-orange-400 text-xl">🔐</span>
+              </div>
+              <h3 className="font-semibold text-lg mb-2 text-white">Wallet-Based Identity</h3>
+              <p className="text-sm text-zinc-400">
+                No email or password needed. Your wallet is your identity in the decentralized job market.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+              <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center mb-4">
+                <span className="text-orange-400 text-xl">🎯</span>
+              </div>
+              <h3 className="font-semibold text-lg mb-2 text-white">Targeted Discovery</h3>
+              <p className="text-sm text-zinc-400">
+                Get found by employers looking for your specific skills in the Bitcoin ecosystem.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+              <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center mb-4">
+                <span className="text-orange-400 text-xl">💬</span>
+              </div>
+              <h3 className="font-semibold text-lg mb-2 text-white">Private Contact</h3>
+              <p className="text-sm text-zinc-400">
+                Your Telegram handle stays hidden until employers explicitly request to connect.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Three Blocks Section */}
       <section className="py-16">
         <div className="container mx-auto px-6">

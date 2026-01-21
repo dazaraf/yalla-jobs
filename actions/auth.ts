@@ -459,6 +459,45 @@ export async function getProfileEndorsements(profileId: string) {
 }
 
 /**
+ * Get profile by ID with user and endorsements
+ */
+export async function getProfileById(profileId: string) {
+  try {
+    const profile = await db.query.profiles.findFirst({
+      where: eq(profiles.id, profileId),
+      with: {
+        user: true,
+        endorsements: true,
+      },
+    })
+
+    if (!profile) return null
+
+    // Get enriched endorsements with endorser names
+    const enrichedEndorsements = await Promise.all(
+      profile.endorsements.map(async (endorsement) => {
+        const endorserUser = await db.query.users.findFirst({
+          where: eq(users.walletAddress, endorsement.endorserWallet),
+          with: { profile: true },
+        })
+        return {
+          ...endorsement,
+          endorserName: endorserUser?.profile?.name || 'Anonymous',
+        }
+      })
+    )
+
+    return {
+      ...profile,
+      endorsements: enrichedEndorsements,
+    }
+  } catch (error) {
+    console.error('Error fetching profile by ID:', error)
+    return null
+  }
+}
+
+/**
  * Search seekers with filters
  */
 export async function searchSeekers(params: {

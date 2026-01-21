@@ -8,7 +8,7 @@ import { EthosBadge } from './ethos-badge'
 
 const navLinks = [
   { href: '/seekers', label: 'Browse Talent' },
-  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/onboarding/seeker', label: 'Create a Profile' },
 ]
 
 export function Navigation() {
